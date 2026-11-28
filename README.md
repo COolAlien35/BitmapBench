@@ -191,6 +191,8 @@ BitmapBench/
 
 ## 🚀 Execution Guide
 
+Section 10 is covered by [the buffering simulation](code/buffering_section10/README.md), with four plots comparing buffer policies, space-time tradeoffs, Equation (5), and component allocations.
+
 Each simulation is completely self-contained. To run any simulation and regenerate its figures and datasets:
 
 ```bash

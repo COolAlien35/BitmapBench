@@ -1,0 +1,6 @@
+Seed: 42
+Queries per buffer size: 100000
+Small-case exhaustive policy checks passed: 654
+C=1000 candidate designs: 21324
+Search limits: product in [1000, 2000], space <= 200, components <= 10
+Largest model/simulation error: 0.003870 scans
