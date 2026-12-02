@@ -8,11 +8,9 @@ Three complementary tracks support the report. Their timings are not pooled.
 | B: Cloud explicit indexes | 1,000,000 rows; C=1000; 2,310 timed queries | [Final recorded run](cloud/results/final_reduced/) |
 | C: Cloud native text index | EXPLAIN, index metadata, direct-read and cache screenshots | [Evidence manifest](report/EVIDENCE_MANIFEST.md) |
 
-Start with the [report guide](report/SECTION11_REPORT_GUIDE.md). It gives the
-subsection text, exact tables, figure captions, limitations and source paths.
 The [supplied combined plan](report/Section_11_Combined_Report_Plan_supplied.md)
-is preserved as an input document; the guide supersedes its evidence-status and
-not-yet-generated-figure notes.
+is preserved as an input document. Generated figures and the evidence manifest
+are available in the report directory.
 
 ## What was imported
 

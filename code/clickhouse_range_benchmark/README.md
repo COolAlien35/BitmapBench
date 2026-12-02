@@ -1,8 +1,7 @@
 # ClickHouse range-encoded mixed-radix benchmark
 
 This is Track A of the [combined Section 11 experiments](../clickhouse_experiments_section11/README.md).
-The [combined report guide](../clickhouse_experiments_section11/report/SECTION11_REPORT_GUIDE.md)
-and generated figures supersede the original planning file's pending-deliverable notes.
+Generated figures are available in the combined experiment directory.
 
 This is an executed ClickHouse experiment, rather than the repository's Python
 bitmap simulation. Results were measured on the local Apple Silicon machine

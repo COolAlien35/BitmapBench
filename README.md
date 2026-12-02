@@ -201,7 +201,7 @@ BitmapBench/
 
 Section 10 is covered by [the buffering simulation](code/buffering_section10/README.md), with four plots comparing buffer policies, space-time tradeoffs, Equation (5), and component allocations.
 
-Section 11 is covered by [the ClickHouse experiment hub](code/clickhouse_experiments_section11/README.md). Its [report guide](code/clickhouse_experiments_section11/report/SECTION11_REPORT_GUIDE.md) specifies the subsection wording, tables, plots and screenshot evidence. Offline validation and plotting reproduce the analysis from recorded results without connecting to a server.
+Section 11 is covered by [the ClickHouse experiment hub](code/clickhouse_experiments_section11/README.md). Offline validation and plotting reproduce the analysis from recorded results without connecting to a server.
 
 Each simulation is completely self-contained. To run any simulation and regenerate its figures and datasets:
 
