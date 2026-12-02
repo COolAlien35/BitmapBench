@@ -1,0 +1,7 @@
+workload,scope,config,storage_MiB,median_ms
+equality,all,baseline,0.0,5.0
+equality,bitmap_only,binary,1.1954994201660156,11.0
+equality,bitmap_only,equality,2.042181968688965,7.0
+range,all,baseline,0.0,5.0
+range,bitmap_only,binary,1.1954994201660156,11.0
+range,bitmap_only,range_1,14.880847930908203,10.0

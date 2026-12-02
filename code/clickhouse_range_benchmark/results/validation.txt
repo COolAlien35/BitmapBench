@@ -1,0 +1,4 @@
+PASS: 4,400 exhaustive threshold-expression checks.
+PASS: 160 initial index queries matched actual ClickHouse column scans.
+PASS: All 2,000 timed query results matched expected counts.
+PASS: 8 storage records and 2,000 positive server timing records saved.
