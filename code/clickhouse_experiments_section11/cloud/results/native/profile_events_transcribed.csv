@@ -1,0 +1,12 @@
+mode,metric,value,source_screenshot
+direct_off,TextIndexHeaderCacheHits,1,clickhouse_screenshots/47.png
+direct_off,TextIndexPostingsCacheMisses,1,clickhouse_screenshots/47.png
+direct_off,TextIndexReadGranulesMicroseconds,80,clickhouse_screenshots/47.png
+direct_off,TextIndexReadPostings,1,clickhouse_screenshots/47.png
+direct_off,TextIndexTokensCacheHits,1,clickhouse_screenshots/47.png
+direct_on,TextIndexHeaderCacheHits,1,clickhouse_screenshots/47.png
+direct_on,TextIndexPostingsCacheMisses,1,clickhouse_screenshots/47.png
+direct_on,TextIndexReadGranulesMicroseconds,107,clickhouse_screenshots/47.png
+direct_on,TextIndexReadPostings,1,clickhouse_screenshots/47.png
+direct_on,TextIndexReaderTotalMicroseconds,407,clickhouse_screenshots/47.png
+direct_on,TextIndexTokensCacheHits,1,clickhouse_screenshots/47.png

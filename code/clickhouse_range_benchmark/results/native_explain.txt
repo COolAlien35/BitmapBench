@@ -1,0 +1,27 @@
+-- Native column scan, cardinality 100
+Output: count()
+
+Aggregating
+│  Keys:
+│  Aggregates: count()
+│  Skip merging: 0
+└──Filter ((WHERE + Change column names to column identifiers))
+   │  Filter column: value <= 50
+   └──ReadFromMergeTree (bitmapbench_4d0e7edb5a73.raw_100)
+         Read type: Default
+         Parts: 1 | Granules: 12
+         Output: value
+
+-- Native column scan, cardinality 1000
+Output: count()
+
+Aggregating
+│  Keys:
+│  Aggregates: count()
+│  Skip merging: 0
+└──Filter ((WHERE + Change column names to column identifiers))
+   │  Filter column: value <= 500
+   └──ReadFromMergeTree (bitmapbench_4d0e7edb5a73.raw_1000)
+         Read type: Default
+         Parts: 1 | Granules: 12
+         Output: value

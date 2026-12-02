@@ -1,0 +1,9 @@
+run_id=BB_auto_10127dfbd71c
+metric=log_ms
+max_threads=4
+query_cache=off
+values=[0, 1, 50, 100, 250, 500, 750, 864, 900, 998, 999]
+warmups=1
+repetitions=5
+Smoke results are not final benchmarks. Boundary constants are included.
+Connection timeout=60s; receive timeout=300s; up to four application retries on transient query errors. Client timing excludes failed application attempts and backoff, but may include driver retries.

@@ -1,0 +1,31 @@
+{
+  "source": "User-supplied clickhouse_experiments.zip",
+  "selected_run": "full_20261202_134813_4cc687",
+  "exclusions": [
+    ".venv",
+    "__MACOSX",
+    ".DS_Store",
+    "smoke run",
+    "aborted full run",
+    "superseded clickhouse_benchmark.py"
+  ],
+  "native_evidence": "Screenshots already present in origin/main commit c480d232df9fa1c423f2dc9594388d79f6370a32; inspected and transcribed. No raw native CSV exports supplied.",
+  "files": {
+    "requirements.txt": "04891ac713e2c00a387541bf910b67dec82b066510661a1c099e510f6ac679ef",
+    "test_connection.py": "ee3939a8fe5ab5c0abf751b2cb905b42545dc3a91538811059f0edb80274895c",
+    "clickhouse_benchmark_v2.py": "c12641fb667a8af6f6bebd8fd02e3f8186ff0f6c4f9a54ab9e9e9b3eb08463ca",
+    "sql/clickhouse_experiments.sql": "373ec58b8e3496927fdeb03ca80ee0d22ed81a3efb686a6d3cfa1482021fef37",
+    "results/final_reduced/predicate_summary.csv": "46cddba259c87f180e23957333ba8d79ed0152a6675c79ac97da85525a63857a",
+    "results/final_reduced/pareto.csv": "4105828e72933bddd20e323d8b7c4fba035f276ddc1e2491994ee4faa4a63cea",
+    "results/final_reduced/summary.csv": "b63b711d10335e781558e1b253e015e57d0cce2b78c8136293f83f1e568acefe",
+    "results/final_reduced/method.txt": "fecf04d06fc391e10e05d5c4c3dbd6f8d33e9bc29c31f85c37b9f22b5f358ccf",
+    "results/final_reduced/queries_with_logs.csv": "9107c66c96833d49b755ac506bdceef243fa9c599010f1f43286e4960870afd5",
+    "results/final_reduced/space_time_equality.png": "d9d7ac62a92d399712f299dd498aee9a098f8560cf2bea6689b3b1417eba0d07",
+    "results/final_reduced/predicates.png": "3e7203a8d632277763aee74494fb6de9b54fb4a6068017cb1cbb8429ea23e8d5",
+    "results/final_reduced/storage.csv": "6f1d152c8759d136418f5c60d0d2e84b534169a92a8977ffc9940a3f785b3a0b",
+    "results/final_reduced/compression.png": "9d08df2aee2d06a829d3d0444cf6a1a64c612a2006afcbd1be0f8a9979949cf3",
+    "results/final_reduced/queries.csv": "78b13eb05e65d2cc211f1f746a4cc5009d8c5fb3dc9b5fc95641045000a3b185",
+    "results/final_reduced/space_time_range.png": "7da83fcf854a9b6dbeaa798733b5a855e6fe88d5dce6eefef5219e567bc071e2",
+    "results/final_reduced/latency_distribution.png": "dd598a2c815ab89823ee201f91295c72a158cae6f2b3bd38fc0d853d6594be62"
+  }
+}

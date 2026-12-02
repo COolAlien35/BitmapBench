@@ -1,0 +1,2 @@
+table,name,type,granularity_reported,data_compressed_bytes,data_uncompressed_bytes,marks_bytes,source_screenshot
+native_text,idx_token,text,100000000,2147807,2151921,150,clickhouse_screenshots/29.png

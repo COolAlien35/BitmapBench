@@ -193,12 +193,15 @@ BitmapBench/
 | **Section 7** | `code/analytical_knee_formula_section7/` | Theorem 7.1: Closed-form knee formula $b_1 \approx \lceil \sqrt{C} \rceil, b_2 \approx \lceil C/b_1 \rceil$ with $\delta$ shift (100% agreement). |
 | **Section 7** | `code/empirical_knee_benchmark_section7/` | Empirical physical query benchmark: knee captures 90% speedup for 18% storage space. |
 | **Section 8** | `code/time_optimal_constrained_design_section8/` | Figures 12–15 & Table 2: `TimeOptAlg` DP vs `TimeOptHeur` heuristic under space budget $M$. |
+| **Section 11** | [`code/clickhouse_experiments_section11/`](code/clickhouse_experiments_section11/README.md) | Local and Cloud ClickHouse benchmarks, native text-index evidence, SQL, recorded results and report figures. |
 
 ---
 
 ## 🚀 Execution Guide
 
 Section 10 is covered by [the buffering simulation](code/buffering_section10/README.md), with four plots comparing buffer policies, space-time tradeoffs, Equation (5), and component allocations.
+
+Section 11 is covered by [the ClickHouse experiment hub](code/clickhouse_experiments_section11/README.md). Its [report guide](code/clickhouse_experiments_section11/report/SECTION11_REPORT_GUIDE.md) specifies the subsection wording, tables, plots and screenshot evidence. Offline validation and plotting reproduce the analysis from recorded results without connecting to a server.
 
 Each simulation is completely self-contained. To run any simulation and regenerate its figures and datasets:
 

@@ -1,0 +1,4 @@
+mode,duration_ms,read_rows,read_bytes,memory_usage_bytes,source_screenshot
+index_off,12,1000000,6889999,20210470,clickhouse_screenshots/46.png
+direct_off,13,1000000,6889999,18675328,clickhouse_screenshots/46.png
+direct_on,4,1000000,1000000,4980527,clickhouse_screenshots/46.png

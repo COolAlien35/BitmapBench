@@ -1,0 +1,14 @@
+{
+  "database": "bitmapbench_4d0e7edb5a73",
+  "rows": 100000,
+  "repeats": 10,
+  "version": "26.12.1.1347",
+  "started_utc": "2026-12-01T23:54:48.304482+00:00",
+  "bases_order": "least significant first",
+  "distribution": "exact balanced values, hash-permuted row IDs",
+  "max_threads": 1,
+  "cache": "warm; query/result and query-condition caches disabled",
+  "timing": "X-ClickHouse-Summary.elapsed_ns (server) and Python HTTP round trip (client)",
+  "correctness_checks": 160,
+  "exhaustive_python_threshold_checks": 4400
+}

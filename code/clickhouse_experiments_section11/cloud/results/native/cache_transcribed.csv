@@ -1,0 +1,5 @@
+screenshot_row,mode,duration_ms,cache_hits,cache_misses,posting_reads,reader_us,source_screenshot
+1,cache_off,4,0,1,1,380,clickhouse_screenshots/49.png
+2,cache_on,4,1,0,0,350,clickhouse_screenshots/49.png
+3,cache_off,5,0,1,1,434,clickhouse_screenshots/49.png
+4,cache_on,6,0,1,1,388,clickhouse_screenshots/49.png
