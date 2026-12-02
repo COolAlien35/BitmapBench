@@ -4,26 +4,15 @@ BitmapBench contains analytical simulations, physical bitmap benchmarks, compres
 
 The project studies equality and range encoding, mixed-radix base decomposition, space–time frontiers, knee selection, constrained index design, storage layout, compression, and bitmap buffering. Additional checks examine assumptions in the analytical model. ClickHouse experiments measure explicitly constructed bitmap indexes and investigate native text-index execution.
 
-## Start here
+## Project report
 
-| Resource | Contents |
-|---|---|
-| [Phase 1 report](PHASE1_SIMULATION_REPORT.md) | Core evaluation algorithms, base sweeps, cost models and global frontiers |
-| [Phase 2 report](PHASE2_SIMULATION_REPORT.md) | Extremal indexes, trade-off classes, knee analysis and physical query benchmarks |
-| [Additional checks](bitmap_critique/ADDITIONAL_CHECKS.md) | Unused representable values, storage budgets and compressed equality encoding |
-| [Section 9: layout and compression](code/phase4_compression_layout/README.md) | Bitmap-, component- and index-level layouts and zlib experiments |
-| [Section 10: buffering](code/buffering_section10/README.md) | Buffer allocation policies, Equation (5), plots and validation |
-| [Section 11: ClickHouse](code/clickhouse_experiments_section11/README.md) | Local/Cloud benchmarks, SQL, original results, figures and native-index evidence |
-
-The phase reports describe their respective runs. Consult the experiment READMEs, saved data and additional checks for scope and qualifications; results from different workloads and implementations should not be combined into one performance claim.
+Read the [project report](https://docs.google.com/document/d/1gPknOsC55v7eah5X9kicX_BO892Q_FMm0ZlW0R_aZO4/edit?tab=t.0#heading=h.ep1s6ef0jjle) for the complete study and results. This is the project's single report reference.
 
 ## Repository layout
 
 ```text
 BitmapBench/
 ├── README.md
-├── PHASE1_SIMULATION_REPORT.md
-├── PHASE2_SIMULATION_REPORT.md
 ├── paper/bitmap.pdf
 ├── bitmap_critique/
 │   ├── ADDITIONAL_CHECKS.md
@@ -76,7 +65,7 @@ Shared [bitmap utilities](code/common/bitmap_utils.py) provide construction, dec
 
 ## Additional checks and extensions
 
-The [focused report](bitmap_critique/ADDITIONAL_CHECKS.md) documents three extensions with checked-in figures:
+Three additional checks have checked-in figures and generators:
 
 1. **Equation (4) with unused digit combinations:** compare the estimate with exact enumeration over actual attribute values.
 2. **Knee size under a fixed budget:** examine absolute index size and the fastest design fitting a storage cap as cardinality grows.
@@ -113,7 +102,7 @@ For explicit indexes, our programs choose the bases and ClickHouse constructs th
 | Offline audit and workload resource summaries | [Validation record](code/clickhouse_experiments_section11/report/artifact_validation.json), [resource CSV](code/clickhouse_experiments_section11/report/cloud_resource_summary.csv) |
 | Imported-file checksums and provenance | [Cloud provenance](code/clickhouse_experiments_section11/cloud/provenance.json) |
 
-The generated figures cover local space–time and predicate comparisons, Cloud storage, Cloud space–time, Cloud predicates and workload-separated latency distributions. Original plots remain unchanged beside their raw results. Planning documents retained in the experiment directories are historical inputs; use CSVs, run metadata and the evidence manifest to substantiate results.
+The generated figures cover local space–time and predicate comparisons, Cloud storage, Cloud space–time, Cloud predicates and workload-separated latency distributions. Original plots remain unchanged beside their raw results. Use CSVs, run metadata and the evidence manifest to substantiate results.
 
 ## Setup
 
