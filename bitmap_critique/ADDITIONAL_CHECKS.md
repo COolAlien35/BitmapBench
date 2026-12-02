@@ -2,6 +2,8 @@
 
 This note records three focused extensions to *Bitmap Index Design and Evaluation*. These checks test how unused representable values affect the scan estimate, whether the recommended knee fits a practical storage budget, and how equality encoding compares after compression.
 
+The corresponding Python generators are in [`sim/`](sim/). With Python 3, NumPy, and Matplotlib installed, run `bash bitmap_critique/run_additional_checks.sh` from the repository root to regenerate the data and these three figures.
+
 ## 1. Equation (4) with unused representable values
 
 When the product of component bases exceeds the attribute cardinality, some digit combinations cannot occur. Equation (4) assumes a uniform distribution over representable digit values, so its expected scan count can differ from an exact enumeration over the actual values.
