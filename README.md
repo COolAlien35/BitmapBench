@@ -1,218 +1,201 @@
 # BitmapBench — Bitmap Index Design and Evaluation
 
-A benchmark, simulation, and analysis framework evaluating bitmap indexing techniques for database management systems, based on the foundational research paper:
-> **"Bitmap Index Design and Evaluation"** — Chee-Yong Chan and Yannis E. Ioannidis (SIGMOD 1998)
+BitmapBench contains analytical simulations, physical bitmap benchmarks, compression experiments, and ClickHouse investigations based on **“Bitmap Index Design and Evaluation” — Chee-Yong Chan and Yannis E. Ioannidis (SIGMOD 1998)**. The reference paper is included in [paper/bitmap.pdf](paper/bitmap.pdf).
 
----
+The project studies equality and range encoding, mixed-radix base decomposition, space–time frontiers, knee selection, constrained index design, storage layout, compression, and bitmap buffering. Additional checks examine assumptions in the analytical model. ClickHouse experiments measure explicitly constructed bitmap indexes and investigate native text-index execution.
 
-## Additional checks and extensions
+## Start here
 
-The [focused report](bitmap_critique/ADDITIONAL_CHECKS.md) covers three extensions: Equation (4)'s error when representable digit combinations go unused, the knee index's storage cost under a fixed budget, and equality encoding with compression. It includes the corresponding figures and summarizes what each check changes in the paper's conclusions.
+| Resource | Contents |
+|---|---|
+| [Phase 1 report](PHASE1_SIMULATION_REPORT.md) | Core evaluation algorithms, base sweeps, cost models and global frontiers |
+| [Phase 2 report](PHASE2_SIMULATION_REPORT.md) | Extremal indexes, trade-off classes, knee analysis and physical query benchmarks |
+| [Additional checks](bitmap_critique/ADDITIONAL_CHECKS.md) | Unused representable values, storage budgets and compressed equality encoding |
+| [Section 9: layout and compression](code/phase4_compression_layout/README.md) | Bitmap-, component- and index-level layouts and zlib experiments |
+| [Section 10: buffering](code/buffering_section10/README.md) | Buffer allocation policies, Equation (5), plots and validation |
+| [Section 11: ClickHouse](code/clickhouse_experiments_section11/README.md) | Local/Cloud benchmarks, SQL, original results, figures and native-index evidence |
 
----
+The phase reports describe their respective runs. Consult the experiment READMEs, saved data and additional checks for scope and qualifications; results from different workloads and implementations should not be combined into one performance claim.
 
-## 📁 Repository & Simulation Architecture
-
-The repository is organized by simulation and paper section according to the structure:
-$$\text{code}(\text{simulation\_name\_section\_of\_paper}(\text{code}, \text{results}))$$
+## Repository layout
 
 ```text
 BitmapBench/
 ├── README.md
 ├── PHASE1_SIMULATION_REPORT.md
 ├── PHASE2_SIMULATION_REPORT.md
-├── bitmap_critique/                           # Report, experiments, results, and figures
-├── paper/
-│   └── bitmap.pdf
-│
+├── paper/bitmap.pdf
+├── bitmap_critique/
+│   ├── ADDITIONAL_CHECKS.md
+│   ├── run_additional_checks.sh
+│   ├── sim/                              # Experiment generators and helpers
+│   └── plots/                            # Three checked-in extension figures
+├── clickhouse_screenshots/                # 49 original Cloud screenshots
 └── code/
-    ├── bitmap_utils.py                         # Root re-export of shared utilities
-    ├── common/
-    │   ├── __init__.py
-    │   └── bitmap_utils.py                     # Core bitmap engine & anti-bias controls
-    │
+    ├── bitmap_utils.py                   # Compatibility re-export
+    ├── common/bitmap_utils.py            # Shared bitmap engine and measurement helpers
     ├── encoding_comparison_section2/
-    │   ├── README.md
-    │   ├── code/
-    │   │   ├── equality_vs_range_encoding_benchmark.py
-    │   │   ├── value_list_multicomponent_benchmark.py
-    │   │   ├── range_multicomponent_benchmark.py
-    │   │   └── visualize_encoding_tradeoffs.py
-    │   └── results/
-    │       ├── bitmap_count_comparison.png
-    │       ├── storage_footprint_comparison.png
-    │       ├── query_latency_by_predicate.png
-    │       ├── cache_sensitivity_hot_vs_cold.png
-    │       ├── logical_operations_breakdown.png
-    │       ├── space_time_tradeoff_curve.png
-    │       ├── equality_vs_range_tradeoff.png
-    │       ├── single_vs_multicomponent_equality.png
-    │       ├── single_vs_multicomponent_range.png
-    │       ├── build_times_summary.csv
-    │       ├── operation_counts_by_predicate.csv
-    │       └── space_consumption_summary.csv
-    │
     ├── range_eval_algorithms_section3_1/
-    │   ├── README.md
-    │   ├── code/
-    │   │   ├── rangeeval_vs_rangeeval_opt_benchmark.py
-    │   │   └── cache_aware_range_evaluation_study.py
-    │   └── results/
-    │       ├── table1_worst_case_operations_by_query_type.csv
-    │       ├── table1_worst_case_operations_chart.png
-    │       ├── figure7_rangeeval_opt_execution_trace.png
-    │       ├── rangeeval_vs_rangeeval_opt_ops_comparison.png
-    │       ├── sweep_operations_by_component_count.csv
-    │       ├── comprehensive_benchmark_metrics.csv
-    │       ├── cache_aware_query_time_comparison.png
-    │       ├── cache_sensitivity_hot_vs_cold.png
-    │       ├── cardinality_impact_comparison.png
-    │       ├── bitmap_scans_vs_base_number.png
-    │       └── bitmap_operations_vs_base_number.png
-    │
     ├── base_number_sweep_section3_2/
-    │   ├── README.md
-    │   ├── code/
-    │   │   └── base_decomposition_sweep_simulation.py
-    │   └── results/
-    │       ├── figure8a_bitmap_scans_vs_base_number.png
-    │       ├── figure8b_bitwise_operations_vs_base_number.png
-    │       ├── figure8_combined_scans_and_operations.png
-    │       ├── measured_query_latency_vs_base_number.png
-    │       ├── analytical_scans_and_operations_sweep.csv
-    │       └── measured_latency_sweep.csv
-    │
     ├── cost_model_validation_sections4_5/
-    │   ├── README.md
-    │   ├── code/
-    │   │   └── analytical_cost_model_validation.py
-    │   └── results/
-    │       ├── space_cost_model_validation.png
-    │       ├── range_query_time_model_validation.png
-    │       ├── equality_query_time_model_validation.png
-    │       ├── prediction_error_distribution_histogram.png
-    │       └── cost_model_validation_metrics.csv
-    │
     ├── global_space_time_frontier_section5/
-    │   ├── README.md
-    │   ├── code/
-    │   │   └── global_design_space_frontier_simulation.py
-    │   └── results/
-    │       ├── figure9a_global_frontier_cardinality20.png
-    │       ├── figure9b_global_frontier_cardinality100.png
-    │       ├── figure9c_global_frontier_cardinality1000.png
-    │       ├── figure9_all_cardinalities_frontier_grid.png
-    │       ├── range_vs_equality_dominance_proof.png
-    │       ├── empirical_overlay_on_theoretical_frontier_C20.png
-    │       ├── pareto_frontier_cardinality20.csv
-    │       ├── pareto_frontier_cardinality100.csv
-    │       └── pareto_frontier_cardinality1000.csv
-    │
     ├── extremal_indexes_section6/
-    │   ├── README.md
-    │   ├── code/
-    │   │   └── extremal_points_and_monotonicity_simulation.py
-    │   └── results/
-    │       ├── theorem6_1_space_time_monotonicity.png
-    │       ├── extremal_points_on_pareto_frontier.png
-    │       ├── theorem6_1_analytical_vs_empirical_verification.png
-    │       └── extremal_indexes_comprehensive_data.csv
-    │
     ├── three_class_tradeoff_section7/
-    │   ├── README.md
-    │   ├── code/
-    │   │   └── three_class_tradeoff_simulation.py
-    │   └── results/
-    │       ├── figure10_three_class_tradeoff_cardinality100.png
-    │       ├── figure11_three_class_tradeoff_cardinality1000.png
-    │       ├── design_space_envelope_bounding_proof.png
-    │       ├── gradient_vectors_along_frontier_cardinality100.png
-    │       ├── three_class_tradeoff_data_cardinality100.csv
-    │       └── three_class_tradeoff_data_cardinality1000.csv
-    │
     ├── pareto_knee_detection_section7/
-    │   ├── README.md
-    │   ├── code/
-    │   │   └── pareto_knee_gradient_analysis_simulation.py
-    │   └── results/
-    │       ├── pareto_knee_point_identification_C100.png
-    │       ├── left_and_right_gradients_bar_chart_C100.png
-    │       ├── gradient_ratio_vs_component_count_C100.png
-    │       ├── knee_point_sensitivity_across_span_scaling.png
-    │       ├── gradient_metrics_by_component_C100.csv
-    │       └── pareto_knee_summary_table.csv
-    │
     ├── analytical_knee_formula_section7/
-    │   ├── README.md
-    │   ├── code/
-    │   │   └── analytical_knee_formula_verification.py
-    │   └── results/
-    │       ├── theorem7_1_formula_vs_exact_search_comparison.png
-    │       ├── knee_base_components_vs_cardinality.png
-    │       ├── formula_accuracy_across_cardinality_sweep.png
-    │       ├── delta_asymmetry_parameter_distribution.png
-    │       └── cardinality_sweep_10_to_5000_knee_validation.csv
-    │
     ├── empirical_knee_benchmark_section7/
-    │   ├── README.md
-    │   ├── code/
-    │   │   └── empirical_knee_physical_query_benchmark.py
-    │   └── results/
-    │       ├── measured_query_latency_across_frontier_C100.png
-    │       ├── elbow_visualization_speedup_vs_space.png
-    │       ├── latency_breakdown_by_query_predicate.png
-    │       └── empirical_physical_benchmark_metrics.csv
-    │
-    └── time_optimal_constrained_design_section8/
-        ├── README.md
-        ├── code/
-        │   └── time_optimal_index_selection_simulation.py
-        └── results/
-            ├── table2_optimal_vs_heuristic_reproduction.csv
-            ├── figure13_heuristic_accuracy_and_scan_difference.png
-            ├── figure14_query_time_vs_space_budget_tradeoff.png
-            ├── optimal_vs_heuristic_cost_scatter.png
-            ├── branch_and_bound_vs_heuristic_scalability.png
-            └── physical_query_latency_vs_theoretical_cost.png
+    ├── time_optimal_constrained_design_section8/
+    ├── phase4_compression_layout/         # Section 9
+    ├── buffering_section10/
+    ├── clickhouse_range_benchmark/        # Section 11, local track
+    └── clickhouse_experiments_section11/  # Cloud track, native evidence and combined figures
 ```
 
----
+Most simulation directories contain a README, executable scripts under `code/`, and PNG/CSV outputs under `results/`. Section 9's executable is directly inside its experiment directory. The ClickHouse directories also contain SQL, metadata, raw measurements and validation artifacts.
 
-## 🔬 Simulations & Paper Section Mapping
+## Experiments by paper section
 
-| Section | Simulation Folder | Focus / Key Result |
-| :---: | :--- | :--- |
-| **Section 2** | `code/encoding_comparison_section2/` | Bitmap index model, equality vs range encoding, single- vs multi-component decomposition. |
-| **Section 3.1** | `code/range_eval_algorithms_section3_1/` | `RangeEval` vs `RangeEval-Opt` algorithms, Table 1 worst-case ops, Figure 7 execution trace. |
-| **Section 3.2** | `code/base_number_sweep_section3_2/` | Figure 8 reproduction: base number sweep, I/O scan counts vs CPU bitwise ops. |
-| **Sections 4 & 5** | `code/cost_model_validation_sections4_5/` | Validation of Equations 1–4 closed-form storage and query cost models ($R^2 > 0.99$). |
-| **Section 5** | `code/global_space_time_frontier_section5/` | Figure 9 reproduction: range vs. equality on the global design space frontier under the paper’s cost model. |
-| **Section 6** | `code/extremal_indexes_section6/` | Theorem 6.1: Point A (Base-2), Point D (Base-$C$), space/time monotonicity across components. |
-| **Section 7** | `code/three_class_tradeoff_section7/` | Figures 10 & 11: Three-class envelope (Space-Optimal, Uniform, Time-Optimal classes). |
-| **Section 7** | `code/pareto_knee_detection_section7/` | Gradient analysis: Left/Right gradients, span scaling factor $F$, knee identification at $n=2$. |
-| **Section 7** | `code/analytical_knee_formula_section7/` | Theorem 7.1: Closed-form knee formula $b_1 \approx \lceil \sqrt{C} \rceil, b_2 \approx \lceil C/b_1 \rceil$ with $\delta$ shift (100% agreement). |
-| **Section 7** | `code/empirical_knee_benchmark_section7/` | Empirical physical query benchmark: knee captures 90% speedup for 18% storage space. |
-| **Section 8** | `code/time_optimal_constrained_design_section8/` | Figures 12–15 & Table 2: `TimeOptAlg` DP vs `TimeOptHeur` heuristic under space budget $M$. |
-| **Section 11** | [`code/clickhouse_experiments_section11/`](code/clickhouse_experiments_section11/README.md) | Local and Cloud ClickHouse benchmarks, native text-index evidence, SQL, recorded results and report figures. |
+| Section | Experiment | Coverage and saved artifacts |
+|---|---|---|
+| 2 | [Encoding comparison](code/encoding_comparison_section2/README.md) | Equality versus range encoding; single/multicomponent indexes; bitmap counts, space, construction time, operations and predicate latency |
+| 3.1 | [Range evaluation](code/range_eval_algorithms_section3_1/README.md) | RangeEval versus RangeEval-Opt; operation/scan counts, execution traces and cache-aware studies |
+| 3.2 | [Base decomposition sweep](code/base_number_sweep_section3_2/README.md) | Component-count sweeps, analytical scans/operations and measured latency; Figure 8-style plots |
+| 4–5 | [Cost-model validation](code/cost_model_validation_sections4_5/README.md) | Analytical and measured storage/query costs, prediction errors and metrics |
+| 5 | [Global space–time frontier](code/global_space_time_frontier_section5/README.md) | Candidate enumeration, equality/range comparison under the paper's model, Pareto CSVs and Figure 9-style plots |
+| 6 | [Extremal indexes](code/extremal_indexes_section6/README.md) | Space/time endpoints and monotonicity checks; analytical and empirical comparisons |
+| 7 | [Three-class trade-off](code/three_class_tradeoff_section7/README.md) | Space-optimal, uniform and time-optimal classes; envelopes and frontier gradients |
+| 7 | [Pareto knee detection](code/pareto_knee_detection_section7/README.md) | Left/right gradients, span scaling, knee identification and sensitivity |
+| 7 | [Analytical knee formula](code/analytical_knee_formula_section7/README.md) | Formula versus exact search, base components, cardinality sweeps and asymmetry parameter |
+| 7 | [Physical knee benchmark](code/empirical_knee_benchmark_section7/README.md) | Measured query latency across selected designs and predicate-specific breakdowns |
+| 8 | [Constrained index selection](code/time_optimal_constrained_design_section8/README.md) | TimeOptAlg and TimeOptHeur; Table 2-style comparison, accuracy, budget trade-offs and scalability |
+| 9 | [Storage layout and compression](code/phase4_compression_layout/README.md) | BS, cBS, cCS, cIS and padded layouts; two cardinalities; four plots and compression CSV |
+| 10 | [Bitmap buffering](code/buffering_section10/README.md) | Paper/low-first/random policies, space–time curves, model comparison and allocation plots |
+| 11 | [ClickHouse experiments](code/clickhouse_experiments_section11/README.md) | Explicit local/Cloud bitmap indexes and native text-index investigation; SQL, timings, storage and evidence |
 
----
+Shared [bitmap utilities](code/common/bitmap_utils.py) provide construction, decomposition, operation counters, timing/cache helpers and reference checks used by the simulations. The Section 10 experiment counts simulated scans; it does not measure physical disk latency.
 
-## 🚀 Execution Guide
+## Additional checks and extensions
 
-Section 10 is covered by [the buffering simulation](code/buffering_section10/README.md), with four plots comparing buffer policies, space-time tradeoffs, Equation (5), and component allocations.
+The [focused report](bitmap_critique/ADDITIONAL_CHECKS.md) documents three extensions with checked-in figures:
 
-Section 11 is covered by [the ClickHouse experiment hub](code/clickhouse_experiments_section11/README.md). Offline validation and plotting reproduce the analysis from recorded results without connecting to a server.
+1. **Equation (4) with unused digit combinations:** compare the estimate with exact enumeration over actual attribute values.
+2. **Knee size under a fixed budget:** examine absolute index size and the fastest design fitting a storage cap as cardinality grows.
+3. **Equality encoding with compression:** compare equality, range decomposition and component compression; these are storage comparisons, not compressed-query latency benchmarks.
 
-Each simulation is completely self-contained. To run any simulation and regenerate its figures and datasets:
+Generators are in [bitmap_critique/sim](bitmap_critique/sim/). The runner generates result data and refreshes [these three plots](bitmap_critique/plots/). An additional compressed-trade-off generator and shared helpers are also included.
+
+## ClickHouse experiments and results
+
+The [experiment hub](code/clickhouse_experiments_section11/README.md) separates three tracks:
+
+| Track | Recorded experiment | Main observation |
+|---|---|---|
+| A: local range decomposition | 100,000 rows per cardinality; C=100 and 1,000; four designs each; 2,000 timed queries including scans | Fastest tested designs were `<100>` at C=100 and `<25,40>` at C=1,000; four-component designs used the least storage |
+| B: Cloud explicit indexes | 1,000,000 rows; C=1,000; equality, four range decompositions and binary; 2,310 timed queries including scans | Numeric scan had the lowest workload medians; binary had the smallest additional index storage; `<32,32>` was dominated among tested bitmap designs |
+| C: native text index | Index metadata, EXPLAIN, direct-read comparison and posting-cache observations | Direct reading used an optimizer-generated UInt8 input; an observed cache hit avoided a repeated posting-list read |
+
+For explicit indexes, our programs choose the bases and ClickHouse constructs the requested bitmap states. Native text-index construction follows an explicit index declaration. Neither experiment demonstrates automatic mixed-radix base selection. Native evidence contains a few recorded executions, not repeated benchmark medians. Local and Cloud runs differ in versions, layout, data, workloads and timing precision.
+
+### Data, SQL and evidence
+
+| Artifact | Location |
+|---|---|
+| Local method, design definitions and result table | [Local README](code/clickhouse_range_benchmark/README.md) |
+| Local metadata, workload, timings, storage and original executed SQL | [Local results](code/clickhouse_range_benchmark/results/) |
+| Organized local settings, datasets, eight builds, queries, storage and plans | [Local SQL](code/clickhouse_range_benchmark/sql/README.md) |
+| Completed Cloud run, raw query logs, summaries and five original plots | [Final Cloud results](code/clickhouse_experiments_section11/cloud/results/final_reduced/) |
+| Cloud construction, sample predicates, native index and cache SQL | [Reconstructed investigation SQL](code/clickhouse_experiments_section11/cloud/sql/clickhouse_experiments.sql) |
+| All 462 Cloud design/operator/threshold cases | [Reconstructed workload SQL](code/clickhouse_experiments_section11/cloud/sql/benchmark_workload.sql) |
+| Cloud runner and connection check | [Benchmark v2](code/clickhouse_experiments_section11/cloud/clickhouse_benchmark_v2.py), [connection check](code/clickhouse_experiments_section11/cloud/test_connection.py) |
+| Native metrics transcribed from screenshots, with source references | [Native CSVs](code/clickhouse_experiments_section11/cloud/results/native/) |
+| Screenshot selection and measurement boundaries | [Evidence manifest](code/clickhouse_experiments_section11/report/EVIDENCE_MANIFEST.md) |
+| Six regenerated figures, in PNG and PDF | [Report figures](code/clickhouse_experiments_section11/report/figures/) |
+| Offline audit and workload resource summaries | [Validation record](code/clickhouse_experiments_section11/report/artifact_validation.json), [resource CSV](code/clickhouse_experiments_section11/report/cloud_resource_summary.csv) |
+| Imported-file checksums and provenance | [Cloud provenance](code/clickhouse_experiments_section11/cloud/provenance.json) |
+
+The generated figures cover local space–time and predicate comparisons, Cloud storage, Cloud space–time, Cloud predicates and workload-separated latency distributions. Original plots remain unchanged beside their raw results. Planning documents retained in the experiment directories are historical inputs; use CSVs, run metadata and the evidence manifest to substantiate results.
+
+## Setup
+
+Use Python 3 and run commands from the repository root. The simulations and offline ClickHouse analysis use NumPy, Matplotlib and, for ClickHouse CSV analysis, pandas:
 
 ```bash
-# Example 1: Run Section 2 Encoding Comparison
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install numpy matplotlib pandas
+```
+
+The local ClickHouse benchmark itself uses only the Python standard library, plus a running ClickHouse server. Cloud access additionally requires `clickhouse-connect`; the [Cloud requirements file](code/clickhouse_experiments_section11/cloud/requirements.txt) records package versions recovered from the supplied environment. Offline plots/audits do not require a server or Cloud credentials.
+
+## Running simulations
+
+Representative commands, including the later sections:
+
+```bash
+# Equality and range encoding
 python3 code/encoding_comparison_section2/code/equality_vs_range_encoding_benchmark.py
 
-# Example 2: Run Section 3.1 Algorithm Comparison (RangeEval vs RangeEval-Opt)
+# RangeEval and RangeEval-Opt
 python3 code/range_eval_algorithms_section3_1/code/rangeeval_vs_rangeeval_opt_benchmark.py
 
-# Example 3: Run Section 8 Time-Optimal Index Selection (Table 2 reproduction)
+# Constrained index selection
 python3 code/time_optimal_constrained_design_section8/code/time_optimal_index_selection_simulation.py
+
+# Section 9: quick compression run; omit --quick for the default dataset
+python3 code/phase4_compression_layout/compression_layout_simulation.py --quick
+
+# Section 10: buffering policies and analytical-model checks
+python3 code/buffering_section10/code/buffering_simulation.py
+
+# Additional model, budget and compression checks
+bash bitmap_critique/run_additional_checks.sh
 ```
-Each script saves its output plots and CSV datasets directly into its sibling `results/` folder.
+
+For the other simulations, follow the linked experiment README and its executable under `code/`. Generators usually overwrite their existing result files. Runtime and storage requirements depend on the selected cardinality, record count and search space.
+
+## Reproducing the ClickHouse analysis offline
+
+```bash
+# Local translation checks: 4,400 thresholds
+python3 code/clickhouse_range_benchmark/code/validate_expressions.py
+
+# Recompute saved statistics/Pareto membership and check 30,000 Cloud expressions
+python3 code/clickhouse_experiments_section11/validate_artifacts.py
+
+# Regenerate six PNG/PDF figures from recorded CSVs
+python3 code/clickhouse_experiments_section11/plot_results.py
+
+# Regenerate organized/reconstructed SQL without running database queries
+python3 code/clickhouse_range_benchmark/code/export_report_sql.py
+python3 code/clickhouse_experiments_section11/cloud/export_workload_sql.py
+```
+
+The audit verifies all 2,310 recorded Cloud answers and completed-log coverage, recomputes Cloud/local timing summaries and checks the Cloud generator's set semantics. It does not reproduce server performance or rerun the native-index investigation.
+
+## Running new ClickHouse benchmarks
+
+**Local:** start an isolated ClickHouse HTTP server, defaulting to `http://127.0.0.1:18123/`, then run:
+
+```bash
+python3 code/clickhouse_range_benchmark/code/benchmark.py \
+  --rows 100000 --repeats 10 --output /tmp/bitmapbench-local-new-run
+```
+
+The runner creates a fresh randomly named database and retains it for inspection. Use a separate output directory for new runs to preserve the recorded results. Connection and SQL details are in the [local README](code/clickhouse_range_benchmark/README.md).
+
+**Cloud:** create the required tables using the [reconstructed SQL](code/clickhouse_experiments_section11/cloud/sql/clickhouse_experiments.sql), reviewing the construction sections for a fresh schema. Inserts are not idempotent, and the consolidated script was not replayed as a batch. With `clickhouse-connect` installed, the read-only benchmark against existing tables is:
+
+```bash
+python3 code/clickhouse_experiments_section11/cloud/clickhouse_benchmark_v2.py \
+  --reps 5 --warmups 1
+```
+
+The driver prompts for host, username and password, and writes a new timestamped result directory. The command matches the recorded final run's repetitions and warm-up count. Native EXPLAIN/direct-read/cache queries are separate sections of the investigation SQL.
+
+## Reading the results
+
+- Analytical scan/operation counts, Python bitmap timings and server query latencies measure different things.
+- Packed bits, serialized states/table data, physical part bytes and query memory are separate metrics. Check each experiment's definitions and units.
+- A fastest or smallest design is a winner among tested candidates for that workload, not a universal optimum.
+- Compression ratios depend on encoding, layout, ordering and data distribution. The additional checks qualify broad claims from the original model.
+- The recorded ClickHouse experiments do not establish a theoretical knee, automatic mixed-radix selection, or a controlled local-versus-Cloud speed comparison.
