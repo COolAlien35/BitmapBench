@@ -5,6 +5,12 @@ A benchmark, simulation, and analysis framework evaluating bitmap indexing techn
 
 ---
 
+## Additional checks and extensions
+
+The [focused report](bitmap_critique/ADDITIONAL_CHECKS.md) covers three extensions: Equation (4)'s error when representable digit combinations go unused, the knee index's storage cost under a fixed budget, and equality encoding with compression. It includes the corresponding figures and summarizes what each check changes in the paper's conclusions.
+
+---
+
 ## 📁 Repository & Simulation Architecture
 
 The repository is organized by simulation and paper section according to the structure:
@@ -15,6 +21,7 @@ BitmapBench/
 ├── README.md
 ├── PHASE1_SIMULATION_REPORT.md
 ├── PHASE2_SIMULATION_REPORT.md
+├── bitmap_critique/                           # Report, experiments, results, and figures
 ├── paper/
 │   └── bitmap.pdf
 │
@@ -179,7 +186,7 @@ BitmapBench/
 | **Section 3.1** | `code/range_eval_algorithms_section3_1/` | `RangeEval` vs `RangeEval-Opt` algorithms, Table 1 worst-case ops, Figure 7 execution trace. |
 | **Section 3.2** | `code/base_number_sweep_section3_2/` | Figure 8 reproduction: base number sweep, I/O scan counts vs CPU bitwise ops. |
 | **Sections 4 & 5** | `code/cost_model_validation_sections4_5/` | Validation of Equations 1–4 closed-form storage and query cost models ($R^2 > 0.99$). |
-| **Section 5** | `code/global_space_time_frontier_section5/` | Figure 9 reproduction: global design space frontier, proof that Range dominates Equality. |
+| **Section 5** | `code/global_space_time_frontier_section5/` | Figure 9 reproduction: range vs. equality on the global design space frontier under the paper’s cost model. |
 | **Section 6** | `code/extremal_indexes_section6/` | Theorem 6.1: Point A (Base-2), Point D (Base-$C$), space/time monotonicity across components. |
 | **Section 7** | `code/three_class_tradeoff_section7/` | Figures 10 & 11: Three-class envelope (Space-Optimal, Uniform, Time-Optimal classes). |
 | **Section 7** | `code/pareto_knee_detection_section7/` | Gradient analysis: Left/Right gradients, span scaling factor $F$, knee identification at $n=2$. |
